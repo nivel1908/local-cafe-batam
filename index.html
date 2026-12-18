@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Cafe Batam — kafe board game di Baloi</title>
+  <meta name="description" content="Local Cafe Batam: ngopi, makan, dan main board game di Ruko Permata Niaga Regency, Baloi. Buka sampai 23.30. Reservasi lewat WhatsApp.">
+  <meta name="theme-color" content="#0f4c45">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#menu">Lewati ke menu</a>
+
+  <!-- HERO: papan permainan -->
+  <header class="board" id="top">
+    <div class="board__inner">
+      <p class="brand">Local Cafe<span>Batam</span></p>
+
+      <h1 class="hero-title">Ngopi, makan kenyang, lalu main board game sampai malam.</h1>
+      <p class="hero-sub">Kafe luas ber-AC di Baloi dengan rak board game untuk teman, keluarga, dan anak-anak. Buka sampai 23.30.</p>
+
+      <div class="hero-cta">
+        <a class="btn btn--yellow" href="https://wa.me/6282180365731?text=Halo%20Local%20Cafe%2C%20saya%20mau%20reservasi%20meja." target="_blank" rel="noopener">Reservasi lewat WhatsApp</a>
+        <a class="btn btn--ghost" href="#lokasi">Lihat lokasi</a>
+      </div>
+
+      <!-- Jalur petak = navigasi -->
+      <nav class="track" aria-label="Navigasi halaman">
+        <a class="tile tile--start" href="#top"><span class="tile__k">Mulai</span></a>
+        <a class="tile" href="#kenapa"><span class="tile__k">Kenapa ke sini</span></a>
+        <a class="tile" href="#menu"><span class="tile__k">Menu</span></a>
+        <a class="tile" href="#ulasan"><span class="tile__k">Kata pengunjung</span></a>
+        <a class="tile tile--finish" href="#lokasi"><span class="tile__k">Datang</span></a>
+      </nav>
+
+      <!-- Bidak & dadu -->
+      <svg class="die" viewBox="0 0 100 100" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="20" fill="#fffdf6" stroke="#13201d" stroke-width="5"/>
+        <circle cx="30" cy="30" r="8" fill="#13201d"/><circle cx="70" cy="30" r="8" fill="#13201d"/>
+        <circle cx="50" cy="50" r="8" fill="#e5533d"/>
+        <circle cx="30" cy="70" r="8" fill="#13201d"/><circle cx="70" cy="70" r="8" fill="#13201d"/>
+      </svg>
+      <svg class="meeple meeple--a" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c10 0 17 7 17 16 0 6-3 10-6 13l26 10c6 2 8 9 4 13-3 3-8 3-13 2l-8-2 12 28c2 5-1 9-6 9H65L50 72 35 97H24c-5 0-8-4-6-9l12-28-8 2c-5 1-10 1-13-2-4-4-2-11 4-13l26-10c-3-3-6-7-6-13 0-9 7-16 17-16z" fill="#f2c84b" stroke="#13201d" stroke-width="4" stroke-linejoin="round"/></svg>
+      <svg class="meeple meeple--b" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c10 0 17 7 17 16 0 6-3 10-6 13l26 10c6 2 8 9 4 13-3 3-8 3-13 2l-8-2 12 28c2 5-1 9-6 9H65L50 72 35 97H24c-5 0-8-4-6-9l12-28-8 2c-5 1-10 1-13-2-4-4-2-11 4-13l26-10c-3-3-6-7-6-13 0-9 7-16 17-16z" fill="#8ec5e8" stroke="#13201d" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+  </header>
+
+  <!-- Fakta singkat -->
+  <section class="facts" aria-label="Info singkat">
+    <dl>
+      <div><dt>Rating Google</dt><dd>4,4 <small>dari 234 ulasan</small></dd></div>
+      <div><dt>Kisaran harga</dt><dd>Rp 50–75 rb <small>per orang</small></dd></div>
+      <div><dt>Buka sampai</dt><dd>23.30 <small>cocok untuk main malam</small></dd></div>
+      <div><dt>Layanan</dt><dd>Makan di tempat, bawa pulang, pesan antar</dd></div>
+    </dl>
+  </section>
+
+  <main>
+    <!-- Kenapa ke sini -->
+    <section class="why" id="kenapa">
+      <h2>Tiga alasan orang betah di sini</h2>
+      <div class="why__grid">
+        <article class="why__item why__item--game">
+          <h3>Rak board game</h3>
+          <p>Pilihan permainan untuk main bareng teman, termasuk yang cocok untuk anak kecil. Bawa keluarga, ambil satu kotak, dan mulai.</p>
+        </article>
+        <article class="why__item why__item--work">
+          <h3>Enak buat kerja</h3>
+          <p>Ruangan luas, AC dingin, bersih sampai ke toilet, dan tidak terlalu ramai. Banyak pengunjung datang untuk WFC.</p>
+        </article>
+        <article class="why__item why__item--food">
+          <h3>Porsi yang bikin kenyang</h3>
+          <p>Nasi goreng, rice bowl, ayam, bakmi, sampai pasta. Kopi susu gula aren jadi pasangan yang paling sering dipesan.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu" id="menu">
+      <div class="menu__head">
+        <h2>Menu favorit</h2>
+        <p>Sebagian menu yang paling sering dipesan. Daftar lengkap dan harga terbaru ada di kafe atau tanya lewat WhatsApp.</p>
+      </div>
+
+      <div class="menu__cols">
+        <div class="menu__group">
+          <h3>Kopi &amp; minuman</h3>
+          <ul>
+            <li>Kopi Susu Gula Aren</li>
+            <li>Kopi Susu</li>
+            <li>Kopi Latte</li>
+            <li>Iced Matcha &amp; Coffee Latte</li>
+            <li>Lemon Tea</li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3>Nasi &amp; rice bowl</h3>
+          <ul>
+            <li>Nasi Gila Goreng</li>
+            <li>Rice Bowl Ayam Sambal Balado</li>
+            <li>Ricebowl Salted Egg</li>
+            <li>Grilled Chicken with Rice Platter</li>
+            <li>Ayam Bawang</li>
+            <li>Nasi Ayam Lengkuas</li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3>Mi, pasta &amp; kuah</h3>
+          <ul>
+            <li>Indonesian Fried Chicken &amp; Noodles</li>
+            <li>Bakmi Ayam</li>
+            <li>Spaghetti Bolognese</li>
+            <li>Soto Ayam</li>
+          </ul>
+        </div>
+        <div class="menu__group">
+          <h3>Camilan</h3>
+          <ul>
+            <li>Kentang Goreng</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ulasan -->
+    <section class="reviews" id="ulasan">
+      <h2>Kata pengunjung</h2>
+      <div class="reviews__list">
+        <figure class="card card--yellow">
+          <blockquote>“Seneng banget ada board games cafe di Batam, udah ngiler lihat yang di Jakarta.”</blockquote>
+          <figcaption>Ulasan Google</figcaption>
+        </figure>
+        <figure class="card card--blue">
+          <blockquote>“Cocok buat keluarga karena board game-nya ada juga yang buat anak kecil.”</blockquote>
+          <figcaption>Ulasan Google</figcaption>
+        </figure>
+        <figure class="card card--paper">
+          <blockquote>“Dapet makanan enak, porsi banyak, dan suasana tempat yang nyaman.”</blockquote>
+          <figcaption>Ulasan Google</figcaption>
+        </figure>
+      </div>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&query=Local+Cafe+Batam+Permata+Niaga+Regency" target="_blank" rel="noopener">Baca 234 ulasan di Google Maps</a>
+    </section>
+
+    <!-- Lokasi -->
+    <section class="visit" id="lokasi">
+      <div class="visit__info">
+        <h2>Datang ke meja kami</h2>
+        <address>
+          Ruko Permata Niaga Regency Blok AA No. 6–8<br>
+          Jalan Permata Baloi, Baloi Indah<br>
+          Lubuk Baja, Kota Batam 29432
+        </address>
+        <dl class="visit__dl">
+          <div><dt>Jam</dt><dd>Tutup pukul 23.30</dd></div>
+          <div><dt>Telepon</dt><dd><a href="tel:+6282180365731">0821-8036-5731</a></dd></div>
+          <div><dt>Plus Code</dt><dd>42G4+68 Baloi Indah</dd></div>
+        </dl>
+        <div class="hero-cta">
+          <a class="btn btn--felt" href="https://wa.me/6282180365731?text=Halo%20Local%20Cafe%2C%20saya%20mau%20reservasi%20meja." target="_blank" rel="noopener">Reservasi lewat WhatsApp</a>
+          <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&destination=Local+Cafe+Batam+Permata+Niaga+Regency" target="_blank" rel="noopener">Buka rute di Maps</a>
+        </div>
+      </div>
+      <div class="visit__map">
+        <iframe title="Peta lokasi Local Cafe Batam" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Local+Cafe+Batam,+Ruko+Permata+Niaga+Regency,+Baloi+Indah&output=embed"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="brand brand--small">Local Cafe<span>Batam</span></p>
+    <p>Kafe &amp; board game di Baloi Indah, Batam.</p>
+    <p><a href="#top">Kembali ke atas</a></p>
+  </footer>
+
+  <!-- Tombol WA melayang (mobile) -->
+  <a class="fab" href="https://wa.me/6282180365731?text=Halo%20Local%20Cafe%2C%20saya%20mau%20reservasi%20meja." target="_blank" rel="noopener">Reservasi</a>
+
+  <script src="script.js"></script>
+</body>
+</html>

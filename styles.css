@@ -1,0 +1,305 @@
+/* Local Cafe Batam — tema meja board game */
+:root {
+  --felt: #0f4c45;       /* hijau taplak meja main */
+  --felt-deep: #0a3833;
+  --butter: #f2c84b;     /* kuning bidak */
+  --sky: #8ec5e8;        /* biru bidak */
+  --tomato: #e5533d;     /* titik dadu */
+  --paper: #eaf2ec;      /* kertas skor mint */
+  --ink: #13201d;
+  --white: #fffdf6;
+
+  --font: "Bricolage Grotesque", system-ui, sans-serif;
+  --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1vw, 2.25rem);
+  --step-3: clamp(2.4rem, 1.8rem + 3vw, 4.75rem);
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --max: 72rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, iframe { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.08; margin: 0; font-weight: 750; }
+h2 { font-size: var(--step-2); font-variation-settings: "wdth" 85; letter-spacing: -0.01em; }
+h3 { font-size: var(--step-1); font-weight: 700; }
+p { margin: 0; }
+
+:focus-visible { outline: 3px solid var(--butter); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--butter); padding: .5rem 1rem; z-index: 50; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- HERO: papan ---------- */
+.board {
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  background-color: var(--felt);
+  /* tekstur felt halus */
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,.06), transparent 40%),
+    repeating-linear-gradient(45deg, rgba(0,0,0,.035) 0 2px, transparent 2px 6px);
+  padding: var(--gutter);
+}
+.board__inner {
+  position: relative;
+  max-width: var(--max);
+  margin: 0 auto;
+  min-height: min(92vh, 52rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 1.5rem;
+  padding: 3.5rem 0 2rem;
+  /* garis pinggir papan */
+  border: 3px dashed rgba(255,253,246,.28);
+  border-radius: 28px;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+.brand {
+  position: absolute;
+  top: 1.25rem; left: clamp(1.25rem, 5vw, 4rem);
+  font-weight: 800;
+  font-size: var(--step-1);
+  font-variation-settings: "wdth" 80;
+  letter-spacing: -0.02em;
+}
+.brand span {
+  display: inline-block;
+  margin-left: .4rem;
+  padding: .05rem .5rem;
+  font-size: .7em;
+  background: var(--butter);
+  color: var(--ink);
+  border-radius: 999px;
+  transform: translateY(-.15em) rotate(-4deg);
+}
+
+.hero-title {
+  max-width: 15ch;
+  font-size: var(--step-3);
+  font-weight: 800;
+  font-variation-settings: "wdth" 78, "opsz" 96;
+  letter-spacing: -0.025em;
+  line-height: .98;
+}
+.hero-sub { max-width: 42ch; font-size: var(--step-1); font-weight: 400; color: rgba(255,253,246,.85); line-height: 1.4; }
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem;
+  padding: .7rem 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn--yellow { background: var(--butter); color: var(--ink); box-shadow: 0 5px 0 var(--ink); }
+.btn--felt { background: var(--felt); color: var(--white); box-shadow: 0 5px 0 var(--ink); }
+.btn--yellow:hover, .btn--felt:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); }
+.btn--yellow:active, .btn--felt:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+.btn--ghost { border-color: rgba(255,253,246,.6); color: var(--white); }
+.btn--ghost:hover { border-color: var(--white); background: rgba(255,253,246,.08); }
+.btn--line { background: var(--white); color: var(--ink); }
+.btn--line:hover { background: var(--paper); }
+
+/* Jalur petak */
+.track {
+  display: flex;
+  gap: .5rem;
+  margin-top: 2rem;
+  overflow-x: auto;
+  padding: .5rem .25rem 1rem;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.tile {
+  flex: 0 0 auto;
+  display: flex; align-items: flex-end;
+  width: 8.5rem; height: 5.5rem;
+  padding: .6rem .75rem;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  font-weight: 650;
+  font-size: var(--step--1);
+  line-height: 1.15;
+  transition: transform .15s ease;
+}
+.tile:nth-child(even) { background: var(--sky); }
+.tile--start { background: var(--butter); }
+.tile--finish { background: var(--tomato); color: var(--white); }
+.tile:hover { transform: translateY(-4px) rotate(-1.5deg); }
+
+/* Bidak & dadu */
+.die, .meeple { position: absolute; pointer-events: none; }
+.die { width: clamp(4.5rem, 9vw, 7.5rem); right: 8%; top: 18%; transform: rotate(14deg); }
+.meeple { width: clamp(3.5rem, 7vw, 6rem); }
+.meeple--a { right: 22%; top: 46%; transform: rotate(-8deg); }
+.meeple--b { right: 6%; top: 58%; transform: rotate(10deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .die { animation: roll 1.1s cubic-bezier(.2,.9,.3,1.2) .2s both; }
+  @keyframes roll {
+    0%   { transform: translate(-60vw, -40px) rotate(-540deg); opacity: 0; }
+    60%  { opacity: 1; }
+    80%  { transform: translate(0, 0) rotate(24deg); }
+    100% { transform: translate(0, 0) rotate(14deg); }
+  }
+}
+
+/* ---------- Fakta ---------- */
+.facts { background: var(--ink); color: var(--white); padding: 1.5rem var(--gutter); }
+.facts dl {
+  max-width: var(--max); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
+}
+.facts dt { font-size: var(--step--1); color: rgba(255,253,246,.65); }
+.facts dd { margin: .15rem 0 0; font-weight: 700; font-size: var(--step-1); line-height: 1.2; }
+.facts dd small { display: block; font-size: var(--step--1); font-weight: 400; color: rgba(255,253,246,.7); }
+
+/* ---------- Section dasar ---------- */
+main > section { padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter); }
+main > section > * { max-width: var(--max); margin-inline: auto; }
+
+/* Kenapa */
+.why h2 { margin-bottom: 2.25rem; }
+.why__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1.25rem; }
+.why__item {
+  position: relative;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: var(--white);
+}
+.why__item p { margin-top: .6rem; max-width: 38ch; }
+.why__item--game { background: var(--butter); grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 18rem; padding-top: 9rem; }
+.why__item--game::before {
+  /* kotak permainan bertumpuk */
+  content: ""; position: absolute; top: 1.5rem; left: 1.5rem;
+  width: 7rem; height: 4.5rem;
+  background: var(--tomato); border: 3px solid var(--ink); border-radius: 8px;
+  box-shadow: 14px 14px 0 -3px var(--sky), 14px 14px 0 0 var(--ink), 28px 28px 0 -3px var(--white), 28px 28px 0 0 var(--ink);
+}
+.why__item--work { background: var(--sky); }
+.why__grid { grid-template-rows: auto auto; }
+.why__item--food { grid-column: 2 / span 2; }
+
+/* Menu */
+.menu { background: var(--white); border-block: 3px solid var(--ink); }
+.menu__head { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: 2.5rem; }
+.menu__head p { max-width: 46ch; color: #3c4b47; }
+.menu__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.menu__group h3 {
+  padding-bottom: .6rem; margin-bottom: .5rem;
+  border-bottom: 3px solid var(--ink);
+  font-size: var(--step-0); font-weight: 750;
+}
+.menu__group ul { list-style: none; margin: 0; padding: 0; }
+.menu__group li { padding: .55rem 0; border-bottom: 1.5px dashed rgba(19,32,29,.25); }
+.menu__group:first-child li:first-child::after {
+  content: "Paling dicari"; margin-left: .5rem; padding: .1rem .5rem;
+  font-size: .75rem; font-weight: 700; background: var(--butter); border-radius: 999px; white-space: nowrap;
+}
+
+/* Ulasan */
+.reviews h2 { margin-bottom: 2rem; }
+.reviews__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.75rem; }
+.card {
+  margin: 0; padding: 1.5rem;
+  border: 3px solid var(--ink); border-radius: 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+}
+.card:nth-child(1) { transform: rotate(-1.5deg); }
+.card:nth-child(2) { transform: rotate(1deg) translateY(.75rem); }
+.card:nth-child(3) { transform: rotate(-.5deg); }
+.card blockquote { margin: 0; font-size: var(--step-1); font-weight: 600; line-height: 1.3; }
+.card figcaption { font-size: var(--step--1); }
+.card--yellow { background: var(--butter); }
+.card--blue { background: var(--sky); }
+.card--paper { background: var(--white); }
+.link { font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.link:hover { text-decoration-color: var(--tomato); }
+
+/* Lokasi */
+.visit { background: var(--felt); color: var(--white); display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: stretch; }
+main > .visit { max-width: none; }
+.visit > * { margin: 0; max-width: none; }
+.visit__info { display: flex; flex-direction: column; gap: 1.25rem; justify-self: end; max-width: 32rem; width: 100%; }
+.visit address { font-style: normal; font-size: var(--step-1); line-height: 1.4; }
+.visit__dl { margin: 0; display: grid; gap: .6rem; }
+.visit__dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding-bottom: .6rem; border-bottom: 1.5px dashed rgba(255,253,246,.25); }
+.visit__dl dt { color: rgba(255,253,246,.65); }
+.visit__dl dd { margin: 0; font-weight: 600; }
+.visit__map { border: 3px solid var(--ink); border-radius: 20px; overflow: hidden; min-height: 22rem; background: var(--paper); max-width: 40rem; }
+.visit__map iframe { width: 100%; height: 100%; min-height: 22rem; border: 0; }
+
+/* Footer */
+.foot {
+  background: var(--ink); color: var(--white);
+  padding: 2rem var(--gutter) 6rem;
+  display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
+}
+.foot .brand { position: static; }
+.foot p:not(.brand) { color: rgba(255,253,246,.7); font-size: var(--step--1); }
+
+/* Tombol melayang */
+.fab {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 40;
+  display: none;
+  padding: .85rem 1.25rem;
+  background: var(--butter); color: var(--ink);
+  font-weight: 800; text-decoration: none;
+  border: 3px solid var(--ink); border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 960px) {
+  .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .why__grid { grid-template-columns: 1fr 1fr; }
+  .why__item--game { grid-row: auto; grid-column: 1 / -1; min-height: 15rem; }
+  .why__item--food { grid-column: auto; }
+  .menu__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visit { grid-template-columns: 1fr; }
+  .visit__info { justify-self: stretch; max-width: none; }
+  .visit__map { max-width: none; }
+}
+
+@media (max-width: 640px) {
+  .board { padding: .75rem; }
+  .board__inner { min-height: auto; padding-top: 5rem; border-radius: 20px; }
+  .die { top: 1rem; right: 1rem; width: 3.75rem; }
+  .meeple { display: none; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .tile { width: 7rem; height: 4.75rem; }
+  .facts dl { gap: 1rem; }
+  .why__grid, .menu__cols, .reviews__list { grid-template-columns: 1fr; }
+  .menu__head { grid-template-columns: 1fr; gap: .75rem; }
+  .card:nth-child(n) { transform: none; }
+  .fab { display: inline-flex; }
+  .fab.is-hidden { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
